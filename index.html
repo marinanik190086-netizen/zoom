@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Абстрактное Окрашивание</title>
+    <style>
+        /* Основные стили для сброса и шрифтов */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Контейнер для центрирования контента */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Общие стили для картинок (адаптивность) */
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        h1, h2, h3 {
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        /* --- БЛОК 1: НОВОСТИ --- */
+        .news-section {
+            background: white;
+            padding: 40px;
+            margin-bottom: 40px;
+            border-left: 5px solid #ffcc00;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            
+            /* Flexbox для выравнивания текста и картинки рядом */
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap; /* Перенос на мобильных */
+        }
+
+        .news-content {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .news-image {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        /* --- БЛОК 2: БАННЕР --- */
+        .banner-section {
+            position: relative;
+            width: 100%;
+            height: 500px; /* Фиксированная высота баннера */
+            margin-bottom: 40px;
+            overflow: hidden;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .banner-section img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Картинка заполняет блок, обрезая лишнее */
+            z-index: 1;
+            filter: brightness(0.7); /* Затемнение для читаемости текста */
+        }
+
+        .banner-text {
+            position: relative;
+            z-index: 2;
+            color: white;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(5px);
+            border-radius: 10px;
+        }
+
+        /* --- БЛОК 3: РЕКЛАМНАЯ ВСТАВКА --- */
+        .ad-insert {
+            background: linear-gradient(135deg, #2c3e50, #bdc3c7);
+            color: white;
+            padding: 50px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            
+            display: flex;
+            flex-direction: row-reverse; /* Картинка слева или справа (меняем порядок) */
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .ad-content {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .ad-image {
+            flex: 1;
+            min-width: 300px;
+            border: 5px solid white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Адаптив для маленьких экранов */
+        @media (max-width: 768px) {
+            .banner-section {
+                height: 300px;
+            }
+            
+            .news-section, .ad-insert {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .ad-insert {
+                flex-direction: column; /* Сброс реверса на мобильных */
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- 1. Блок рассказа о сегодняшних новостях -->
+    <section class="news-section">
+        <div class="news-content">
+            <h2>Новости галактики: Срочно!</h2>
+            <p>
+                Сегодня утром утюг решил стать философом, но мастер по окрашиванию нанес 
+                <strong>пепельный блонд</strong> прямо на реальность. Пока коты летают в невесомости, 
+                оксид 6% смешивается с запахом жареного хлеба. 
+            </p>
+            <p>
+                Ученые доказали, что если нанести фольгу на голову, можно услышать музыку сфер. 
+                Тонер фиолетовый, а трактор синий. Время идет назад, когда смываешь краску шампунем.
+            </p>
+        </div>
+        <div class="news-image">
+            <!-- Картинка 1 -->
+            <img src="окрашивание блонд.jpg" alt="Окрашивание блонд новости">
+        </div>
+    </section>
+
+    <!-- 2. Красивый баннер -->
+    <section class="banner-section">
+        <!-- Картинка 2 (фон) -->
+        <img src="окрашивание блонд.jpg" alt="Баннер блонд">
+        <div class="banner-text">
+            <h1>ЦВЕТ ИМЕЕТ ЗНАЧЕНИЕ</h1>
+            <p>Или нет? Блонд сияет ярче, чем звезды в стакане воды.</p>
+            <p style="font-size: 0.9em; opacity: 0.8;">Запишись на стрижку газона сегодня.</p>
+        </div>
+    </section>
+
+    <!-- 3. Рекламная вставка -->
+    <section class="ad-insert">
+        <div class="ad-content">
+            <h3>Мужской подход к пустоте</h3>
+            <p>
+                Камуфляж седины работает так же, как квантовая запутанность частиц. 
+                Если борода существует, значит она крашеная. 
+                Мы предлагаем стойкое окрашивание, которое держится дольше, чем моя диета.
+            </p>
+            <p>
+                <em>«Купи кирпич и покрась его в черный»</em> — сказал стилист и улетел на Марс.
+                Стиль. Брутальность. Пингвины.
+            </p>
+            <button style="padding: 10px 20px; background: #ffcc00; border: none; cursor: pointer; font-weight: bold;">
+                Нажми сюда, чтобы ничего не произошло
+            </button>
+        </div>
+        <div class="ad-image">
+            <!-- Картинка 3 -->
+            <img src="мужское окрашивание.jpg" alt="Мужское окрашивание реклама">
+        </div>
+    </section>
+
+</div>
+
+</body>
+</html>
